@@ -3,3 +3,7 @@ project_id = "shiphound-demo"
 [storage.buckets.avatars]
 public = false
 file_size_limit = "5MiB"
+
+[storage.buckets.exports]
+public = true
+file_size_limit = "50MiB"
