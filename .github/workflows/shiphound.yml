@@ -2,7 +2,7 @@ name: shiphound
 
 on:
   push:
-    branches: [main]
+    branches: [main, fixed]
   pull_request:
 
 permissions:
