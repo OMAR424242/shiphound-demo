@@ -1,0 +1,5 @@
+project_id = "shiphound-demo"
+
+[storage.buckets.avatars]
+public = false
+file_size_limit = "5MiB"

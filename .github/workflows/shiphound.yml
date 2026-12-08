@@ -1,0 +1,25 @@
+name: shiphound
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: OMAR424242/shiphound@c58c830783d045768e2d8f2c2830c3929e10f01d
+        id: scan
+        with:
+          fail-on: high
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        if: always()
+        with:
+          sarif_file: shiphound.sarif
+          category: shiphound
