@@ -1,6 +1,11 @@
 "use client";
 
+import { useEffect, useState } from 'react';
+
 export function AdminPanel() {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  return <div>{key ? 'admin configured' : 'admin missing'}</div>;
+  const [views, setViews] = useState<number | null>(null);
+  useEffect(() => {
+    fetch('/api/analytics').then((r) => r.json()).then((d) => setViews(d.views));
+  }, []);
+  return <div>{views === null ? 'loading' : `${views} page views`}</div>;
 }

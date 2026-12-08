@@ -1,11 +1,13 @@
 -- Analytics dashboard tables.
 create table public.page_views (
   id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users (id),
   path text not null,
-  visitor_email text,
   viewed_at timestamptz not null default now()
 );
-grant select on public.page_views to anon;
+alter table public.page_views enable row level security;
+create policy "owner reads page views" on public.page_views for select to authenticated
+  using ((select auth.uid()) = user_id);
 
 create table public.sessions (
   id uuid primary key,
@@ -13,11 +15,14 @@ create table public.sessions (
   token text not null
 );
 alter table public.sessions enable row level security;
-create policy "anyone can read sessions" on public.sessions for select to anon using (true);
+create policy "owner reads sessions" on public.sessions for select to authenticated
+  using ((select auth.uid()) = user_id);
 
 create table public.feedback (
   id bigint generated always as identity primary key,
+  user_id uuid not null,
   body text
 );
 alter table public.feedback enable row level security;
-create policy "anyone can submit feedback" on public.feedback for insert to anon with check (true);
+create policy "owner submits feedback" on public.feedback for insert to authenticated
+  with check ((select auth.uid()) = user_id);

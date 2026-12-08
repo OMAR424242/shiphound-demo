@@ -5,5 +5,5 @@ public = false
 file_size_limit = "5MiB"
 
 [storage.buckets.exports]
-public = true
+public = false
 file_size_limit = "50MiB"
